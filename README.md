@@ -11,7 +11,7 @@ The harder part was everything after that. Work arrives late, clients ask for a 
 
 The API sleeps when nobody is using it, so the first page of the live site can take a minute to fill in.
 
-## <img src=".github/assets/rules.svg" width="22" align="top" alt=""> House rules
+## <img src=".github/assets/rules.svg" width="22" align="center" alt=""> House rules
 
 These are enforced by the server, not just shown in the interface.
 
@@ -26,7 +26,7 @@ These are enforced by the server, not just shown in the interface.
 
 Trust points place each account on a ladder: suspended, new, verified, trusted, top.
 
-## <img src=".github/assets/look.svg" width="22" align="top" alt=""> A look around
+## <img src=".github/assets/look.svg" width="22" align="center" alt=""> A look around
 
 | An order, from the client's side | The admin control room |
 |---|---|
@@ -36,7 +36,7 @@ Trust points place each account on a ladder: suspended, new, verified, trusted, 
 
 The people and companies in these screenshots come from the seed data.
 
-## <img src=".github/assets/how.svg" width="22" align="top" alt=""> How an order moves
+## <img src=".github/assets/how.svg" width="22" align="center" alt=""> How an order moves
 
 ```mermaid
 stateDiagram-v2
@@ -57,7 +57,7 @@ Deadline extensions and cancellations are requests that the other side has to an
 
 The frontend is React 19 with Vite and Tailwind. The API is Express 5 on PostgreSQL through Knex, with Joi checking every request body and Socket.IO carrying order messages and notifications.
 
-## <img src=".github/assets/start.svg" width="22" align="top" alt=""> Run it locally
+## <img src=".github/assets/start.svg" width="22" align="center" alt=""> Run it locally
 
 You need Node 18 or newer and PostgreSQL.
 
@@ -76,7 +76,7 @@ npm run seed --prefix Backend             # demo users, briefs and orders
 npm run dev                               # API on :5000, app on :5173
 ```
 
-## <img src=".github/assets/config.svg" width="22" align="top" alt=""> Settings
+## <img src=".github/assets/config.svg" width="22" align="center" alt=""> Settings
 
 | Variable | Needed? | What it is for |
 |---|---|---|
@@ -88,7 +88,7 @@ npm run dev                               # API on :5000, app on :5173
 | `RESEND_API_KEY`, `EMAIL_FROM` | for email | Outgoing mail |
 | `VITE_API_URL` | frontend | Address of the API, ending in `/api/v1` |
 
-## <img src=".github/assets/api.svg" width="22" align="top" alt=""> The API in brief
+## <img src=".github/assets/api.svg" width="22" align="center" alt=""> The API in brief
 
 Everything lives under `/api/v1`. The route files in [`Backend/src/routes`](Backend/src/routes) are the full reference.
 
@@ -100,12 +100,12 @@ Everything lives under `/api/v1`. The route files in [`Backend/src/routes`](Back
 | Orders | `POST /orders/:id/` followed by `start`, `deliver`, `approve`, `request-revision`, `cancel` or `dispute` |
 | Disputes | `POST /disputes/:id/` followed by `respond`, `evidence`, `messages`, `withdraw` or `resolve` |
 
-## <img src=".github/assets/data.svg" width="22" align="top" alt=""> Good to know
+## <img src=".github/assets/data.svg" width="22" align="center" alt=""> Good to know
 
 - **No real money moves.** Escrow, fees and payouts are recorded in a ledger. A payment provider would plug in there.
 - The seed data includes an admin account with a password that anyone can read in this repository. Don't run the seeds on a public server.
 
-## <img src=".github/assets/deploy.svg" width="22" align="top" alt=""> Hosting
+## <img src=".github/assets/deploy.svg" width="22" align="center" alt=""> Hosting
 
 The live site runs the frontend on Vercel (root directory `Frontend`). For the API, use any Node host with root directory `Backend`, build command `npm install && npm run migrate` and start command `npm start`. Set `CLIENT_URL` to the frontend's address, or the browser will block its requests.
 
